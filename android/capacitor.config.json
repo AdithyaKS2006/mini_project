@@ -1,0 +1,9 @@
+{
+  "appId": "com.cyber.mobileagent",
+  "appName": "CyberSandbox Agent",
+  "webDir": "dist",
+  "server": {
+    "cleartext": true,
+    "androidScheme": "http"
+  }
+}

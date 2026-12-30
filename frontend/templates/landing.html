@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+<!-- Replicate the full React landing page in HTML -->
+<div class="bg-black text-white relative min-h-screen grid-bg overflow-hidden flex flex-col font-mono">
+
+  <!-- HEADER -->
+  <header class="px-6 py-4 flex justify-between items-center border-b border-emerald-900/30 bg-black/70 backdrop-blur-md z-50 sticky top-0">
+    <div class="flex items-center gap-2 font-black text-white">
+      <svg class="text-emerald-500 w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span class="font-bold text-xl tracking-tighter uppercase">CYBER<span class="text-emerald-500">SANDBOX</span></span>
+    </div>
+    <nav class="hidden lg:flex gap-10 text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em]">
+      <a href="#features" class="hover:text-white cursor-pointer transition-colors">Features</a>
+      <a href="#how-it-works" class="hover:text-white cursor-pointer transition-colors">How It Works</a>
+      <a href="#tech" class="hover:text-white cursor-pointer transition-colors">Tech Stack</a>
+    </nav>
+    <div class="flex gap-4 items-center">
+      <button onclick="openAuthModal('login')" class="px-3 py-1.5 text-xs rounded-lg text-emerald-400 hover:bg-emerald-900/20 font-bold">LOGIN</button>
+      <button onclick="openAuthModal('register')" class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-700 text-black font-bold rounded-lg">INITIALIZE</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative pt-32 pb-24 px-6 text-center z-10 flex-shrink-0">
+    <div class="flex justify-center mb-8">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 text-[9px] font-black uppercase tracking-widest">
+        <span class="w-1 h-1 rounded-full bg-emerald-500 animate-ping"></span>
+        NEXT-GEN SECURITY PROTOCOL ACTIVE
+      </span>
+    </div>
+    <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-8 text-white uppercase leading-[0.9]">
+      The Future of <br>
+      <span class="text-emerald-500 italic">Threat Intelligence</span>
+    </h1>
+    <p class="max-w-xl mx-auto text-zinc-500 text-sm md:text-base font-bold uppercase mb-12 leading-relaxed tracking-wider">
+      Unified Analysis. On-Chain Verification. AI-Powered Defense.<br>
+      Secure your digital assets with the world's first blockchain-enabled threat sandbox.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+      <button onclick="openAuthModal('register')" class="px-8 py-3.5 text-sm bg-emerald-600 hover:bg-emerald-700 text-black font-bold rounded-lg uppercase tracking-widest">Get Started</button>
+      <button onclick="openVideoModal()" class="flex items-center gap-3 px-10 py-4 text-white font-black uppercase tracking-widest hover:text-emerald-500 transition-all">▶ View Demo</button>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="py-16 border-y border-emerald-900/10 bg-black/40 z-10 relative">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12">
+      <div class="text-center"><p class="text-3xl md:text-5xl font-black text-emerald-500 mb-2" data-counter="2400000" data-suffix="M">2.4M</p><p class="text-[10px] font-black text-zinc-600 uppercase tracking-[0.2em]">Threats Indexed</p></div>
+      <div class="text-center"><p class="text-3xl md:text-5xl font-black text-emerald-500 mb-2" data-counter="847000">847K</p><p class="text-[10px] font-black text-zinc-600 uppercase tracking-[0.2em]">Files Sandboxed</p></div>
+      <div class="text-center"><p class="text-3xl md:text-5xl font-black text-emerald-500 mb-2" data-counter="12300000">12.3M</p><p class="text-[10px] font-black text-zinc-600 uppercase tracking-[0.2em]">Blockchain TXs</p></div>
+      <div class="text-center"><p class="text-3xl md:text-5xl font-black text-emerald-500 mb-2">99.97%</p><p class="text-[10px] font-black text-zinc-600 uppercase tracking-[0.2em]">Ledger Uptime</p></div>
+    </div>
+  </section>
+
+  <!-- FEATURES GRID -->
+  <section id="features" class="py-32 px-6 max-w-7xl mx-auto relative z-10">
+    <h2 class="text-[10px] font-black text-emerald-900 uppercase tracking-[0.6em] mb-12 text-center">CORE CAPABILITIES</h2>
+    <h3 class="text-4xl md:text-5xl font-black text-white uppercase text-center mb-24 tracking-tighter">Engineered for Resilience</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="features-grid">
+      <!-- Populated by JS or hardcoded -->
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="py-32 px-6 max-w-6xl mx-auto relative z-10">
+    <h2 class="text-3xl font-black text-white uppercase text-center mb-4 tracking-tighter">The Verification Workflow</h2>
+    <div class="relative flex flex-col md:flex-row justify-between items-center gap-16 md:gap-8 mt-28">
+      <div class="absolute hidden md:block top-10 left-20 right-20 h-[1px] bg-emerald-900/40"></div>
+      {% for step in steps %}
+      <div class="relative flex flex-col items-center group max-w-[200px] text-center">
+        <div class="w-20 h-20 rounded-2xl bg-black border border-emerald-900/30 flex items-center justify-center mb-8 group-hover:border-emerald-500 transition-all z-20">
+          <span class="text-emerald-500 font-black text-2xl">{{ step.number }}</span>
+        </div>
+        <p class="text-xs font-black text-white uppercase tracking-widest mb-3">{{ step.label }}</p>
+        <p class="text-[10px] font-bold text-zinc-600 uppercase leading-relaxed">{{ step.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-24 border-t border-emerald-900/10 bg-black flex flex-col items-center z-10 relative">
+    <div class="flex flex-wrap justify-center gap-16 opacity-30 mb-12">
+      {% for tech in tech_stack %}
+      <span class="text-xl font-black uppercase tracking-[0.4em] text-white">{{ tech }}</span>
+      {% endfor %}
+    </div>
+    <p class="text-[10px] font-black text-emerald-950 uppercase tracking-[0.3em]">© 2024 CYBER SANDBOX. MISSION CRITICAL THREAT INTELLIGENCE.</p>
+  </footer>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-zinc-950 border-t border-emerald-900/20 p-4 flex flex-col sm:flex-row items-center justify-between gap-4 z-50">
+    <p class="text-xs text-zinc-500 font-bold">We use cookies to improve your experience. See our <a href="/privacy/" class="text-emerald-500 underline">Privacy Policy</a>.</p>
+    <div class="flex gap-3">
+      <button onclick="acceptCookies()" class="px-4 py-2 text-xs bg-emerald-600 text-black font-bold rounded">Accept All</button>
+      <button onclick="rejectCookies()" class="px-4 py-2 text-xs border border-emerald-900/50 text-zinc-400 font-bold rounded">Reject All</button>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="auth-modal" class="fixed inset-0 z-[200] bg-black/90 items-center justify-center p-6 hidden">
+  <div id="auth-card" class="w-full max-w-sm bg-zinc-950 border border-emerald-500/30 rounded-lg p-10">
+    <!-- Populated by JS -->
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div id="video-modal" class="fixed inset-0 z-[300] bg-black/95 items-center justify-center p-6 hidden" onclick="closeVideoModal()">
+  <div class="w-full max-w-4xl aspect-video bg-black" onclick="event.stopPropagation()">
+    <iframe id="video-iframe" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/utils.js' %}"></script>
+<script src="{% static 'js/landing.js' %}"></script>
+{% endblock %}
+

@@ -1,0 +1,50 @@
+{% extends "emails/base_email.html" %}
+{% load humanize %}
+
+{% block content %}
+<table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 32px;">
+    <tr>
+        <td width="64" valign="top">
+            {% if notification.notification_type == 'critical_threat' %}
+                <div style="width: 56px; height: 56px; background-color: #7f1d1d; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px;">🚨</div>
+            {% elif notification.notification_type == 'validation_request' %}
+                <div style="width: 56px; height: 56px; background-color: #78350f; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px;">🔍</div>
+            {% elif notification.notification_type == 'incident_assigned' %}
+                <div style="width: 56px; height: 56px; background-color: #1e3a8a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px;">📋</div>
+            {% elif notification.notification_type == 'sandbox_complete' %}
+                <div style="width: 56px; height: 56px; background-color: #14532d; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px;">✅</div>
+            {% elif notification.notification_type == 'prediction_alert' %}
+                <div style="width: 56px; height: 56px; background-color: #7c3aed; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px;">🤖</div>
+            {% elif notification.notification_type == 'sla_warning' %}
+                <div style="width: 56px; height: 56px; background-color: #991b1b; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px;">⏰</div>
+            {% elif notification.notification_type == 'report_ready' %}
+                <div style="width: 56px; height: 56px; background-color: #0369a1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px;">📄</div>
+            {% elif notification.notification_type == 'ml_drift' %}
+                <div style="width: 56px; height: 56px; background-color: #92400e; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px;">📉</div>
+            {% else %}
+                <div style="width: 56px; height: 56px; background-color: #3741a5; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px;">🔔</div>
+            {% endif %}
+        </td>
+        <td valign="top" style="padding-left: 20px;">
+            <h2 style="margin: 0 0 8px 0; font-size: 22px; font-weight: 700; color: #f8fafc;">{{ notification.title }}</h2>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #d4d4d8;">{{ notification.message }}</p>
+            <p style="margin: 12px 0 0 0; font-size: 12px; color: #6b7280;">
+                Received {{ notification.created_at|date:"M d, Y" }} at {{ notification.created_at|time:"g:i A" }}
+            </p>
+        </td>
+    </tr>
+</table>
+
+{% if notification.link_page %}
+<table width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td style="padding-top: 8px;">
+            <a href="{{ platform_url }}/app/?page={{ notification.link_page }}{% if notification.link_id %}&id={{ notification.link_id }}{% endif %}"
+               style="display: inline-block; padding: 14px 32px; background-color: #10b981; color: #064e3b; text-decoration: none; font-weight: 700; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 14px; letter-spacing: 0.5px;">
+                Open in CyberSandbox →
+            </a>
+        </td>
+    </tr>
+</table>
+{% endif %}
+{% endblock %}

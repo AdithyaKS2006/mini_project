@@ -1,0 +1,28 @@
+{% extends "emails/base_email.html" %}
+
+{% block subject %}Welcome to CyberSandbox{% endblock %}
+
+{% block content %}
+<div style="font-family: 'Inter', sans-serif;">
+    <h2 style="color: #10b981; margin-top: 0;">Welcome to CyberSandbox!</h2>
+    
+    <p style="color: #d4d4d8; font-size: 16px; line-height: 1.6;">
+        Hello {{ user_name }},
+    </p>
+    
+    <p style="color: #a1a1aa; font-size: 15px; line-height: 1.6; margin-bottom: 30px;">
+        Thank you for registering on CyberSandbox! Your account has been created successfully. 
+        You now have access to our threat intelligence feeds, incident response platform, and active SOC dashboard.
+    </p>
+
+    <div style="text-align: center; margin: 30px 0;">
+        <a href="{{ login_url }}" style="background-color: #10b981; color: #000; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px; display: inline-block;">
+            Sign In Now
+        </a>
+    </div>
+
+    <p style="color: #a1a1aa; font-size: 15px; line-height: 1.6;">
+        If you have any questions or need support, our documentation and support team are here to help.
+    </p>
+</div>
+{% endblock %}

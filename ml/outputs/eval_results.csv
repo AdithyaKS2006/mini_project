@@ -1,0 +1,4 @@
+method,precision_at_50,precision_at_100,recall_at_100,roc_auc,pr_auc
+CVSS Baseline,0.0,0.0,0.0,0.7846,0.0042
+EPSS Baseline,0.08,0.04,0.8,0.9926,0.2574
+LightGBM (Day-30 NVD features),0.0,0.01,0.2,0.574,0.0025

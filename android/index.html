@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>CyberSandbox Secure Mobile Agent</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <i class="fa-solid fa-shield-halved logo-icon"></i>
+          <h1>CyberSandbox</h1>
+        </div>
+        <div class="header-right">
+          <span class="status-indicator disconnected" id="connection-status"></span>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="app-content">
+        <!-- Connection Screen (Visible initially) -->
+        <div id="connection-screen" class="screen active">
+          <div class="hero-section">
+            <div class="radar-animation">
+              <div class="radar-circle"></div>
+              <div class="radar-circle delay-1"></div>
+              <div class="radar-circle delay-2"></div>
+              <i class="fa-brands fa-bluetooth-b bluetooth-icon"></i>
+            </div>
+            <h2>Secure Comms Agent</h2>
+            <p>Establish a localized, offline, encrypted bridge with another device.</p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+              <button id="btn-scan" class="primary-btn pulse">
+                <i class="fa-solid fa-satellite-dish"></i> Scan for Devices
+              </button>
+              <button id="btn-host" class="primary-btn">
+                <i class="fa-solid fa-server"></i> Host Connection
+              </button>
+            </div>
+            
+            <!-- Device List Modal -->
+            <div id="device-modal" style="display: none; background: rgba(0,0,0,0.8); position: absolute; top:0; left:0; right:0; bottom:0; z-index: 100; border-radius: 12px; padding: 20px; overflow-y: auto;">
+              <h3 style="color: white; margin-top: 20px; text-align: center;">Select Device to Connect</h3>
+              <div id="device-list-container" style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                <!-- Devices will be populated here -->
+              </div>
+              <button id="btn-close-modal" class="danger-btn" style="margin-top: 20px; width: 100%;">Cancel</button>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- Chat / Transfer Screen (Hidden initially) -->
+        <div id="chat-screen" class="screen">
+          <div class="chat-header">
+            <div class="device-info">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <span id="connected-device-name">Connected Device</span>
+            </div>
+            <button id="btn-disconnect" class="icon-btn">
+              <i class="fa-solid fa-link-slash"></i>
+            </button>
+          </div>
+
+          <div class="chat-messages" id="messages-container">
+            <!-- Messages will appear here -->
+            <div class="system-message">Secure channel established. End-to-end encrypted.</div>
+          </div>
+
+          <div class="chat-input-area">
+            <button id="btn-attach" class="icon-btn attach-btn">
+              <i class="fa-solid fa-paperclip"></i>
+            </button>
+            <input type="file" id="file-input" style="display: none;" accept="*/*">
+            <input type="text" id="message-input" placeholder="Secure message..." autocomplete="off">
+            <button id="btn-send" class="primary-btn icon-only">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Settings Screen (Hidden initially) -->
+        <div id="settings-screen" class="screen">
+          <div class="settings-header">
+            <h2><i class="fa-solid fa-gear"></i> Agent Settings</h2>
+          </div>
+          
+          <div class="settings-content">
+            <div class="setting-group">
+              <h3>Security</h3>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <span class="setting-name">Auto-Encrypt Payloads</span>
+                  <span class="setting-desc">Use AES-256 before Bluetooth transmission</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <span class="setting-name">Audit Logging</span>
+                  <span class="setting-desc">Sync transmission logs to main backend</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="setting-group">
+              <h3>Connection</h3>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <span class="setting-name">Auto-Reconnect</span>
+                  <span class="setting-desc">Attempt to reconnect on signal drop</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <button class="danger-btn" id="btn-clear-data">
+              <i class="fa-solid fa-trash-can"></i> Clear All Local Data
+            </button>
+          </div>
+        </div>
+        <!-- Agent Screen (Hidden initially) -->
+        <div id="agent-screen" class="screen">
+          <div class="settings-header">
+            <h2><i class="fa-solid fa-robot"></i> Device Agent</h2>
+          </div>
+          
+          <div class="settings-content">
+            <div class="setting-group" id="agent-config-group">
+              <h3>Agent Configuration</h3>
+              <div class="input-group">
+                <label>Agent UUID</label>
+                <input type="text" id="agent-uuid" placeholder="e.g. 123e4567-e89b-12d3-a456-426614174000">
+              </div>
+              <div class="input-group">
+                <label>API Key</label>
+                <input type="password" id="agent-key" placeholder="Enter API Key">
+              </div>
+              <div class="input-group">
+                <label>Server URL</label>
+                <input type="url" id="agent-server" placeholder="e.g. http://192.168.1.100:8000">
+              </div>
+              <button id="btn-start-agent" class="primary-btn" style="width: 100%; margin-top: 15px;">
+                <i class="fa-solid fa-play"></i> Start Agent
+              </button>
+            </div>
+
+            <div class="setting-group" id="agent-status-group" style="display: none;">
+              <h3>Agent Status</h3>
+              <div style="text-align: center; margin: 20px 0;">
+                <div class="radar-circle" style="position: relative; width: 60px; height: 60px; margin: 0 auto; border-color: #00ff88;"></div>
+                <p style="color: #00ff88; margin-top: 15px; font-weight: bold;">Agent Running</p>
+                <p id="agent-last-ping" style="color: rgba(255,255,255,0.6); font-size: 12px;">Last ping: Never</p>
+              </div>
+              <button id="btn-stop-agent" class="danger-btn" style="width: 100%; margin-bottom: 15px;">
+                <i class="fa-solid fa-stop"></i> Stop Agent
+              </button>
+              
+              <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0; padding-top: 20px;">
+                <h4 style="color: #ff4757; margin-bottom: 10px;"><i class="fa-solid fa-triangle-exclamation"></i> Emergency</h4>
+                <button id="btn-trigger-sos" class="danger-btn" style="width: 100%; background-color: #ff4757; color: white;">
+                  <i class="fa-solid fa-tower-broadcast"></i> TRIGGER OFFLINE SOS
+                </button>
+                <p id="mesh-queue-status" style="color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 10px; text-align: center;">Mesh Queue: 0 pending packets</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Navigation (Mobile App Feel) -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-target="secure-comms">
+          <i class="fa-solid fa-lock"></i>
+          <span>Comms</span>
+        </button>
+        <button class="nav-item" data-target="files">
+          <i class="fa-solid fa-folder-open"></i>
+          <span>Vault</span>
+        </button>
+        <button class="nav-item" data-target="settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </button>
+        <button class="nav-item" data-target="agent">
+          <i class="fa-solid fa-robot"></i>
+          <span>Agent</span>
+        </button>
+      </nav>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

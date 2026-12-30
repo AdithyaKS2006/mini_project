@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 — Internal Server Error | CyberSandbox</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; background: #000; color: #94a39b; font-family: 'Inter', sans-serif; overflow: hidden; }
+        .font-mono { font-family: 'JetBrains+Mono', monospace; }
+        .text-emerald-500 { color: #10b981; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(16,185,129,0.15),transparent_70%)]"></div>
+    <div class="relative z-10 text-center max-w-2xl px-6">
+        <div class="text-8xl font-black text-emerald-500 mb-4 font-mono">500</div>
+        <h1 class="text-3xl font-black text-white mb-4 uppercase tracking-tight">
+            Internal <span class="text-emerald-500">Server Error</span>
+        </h1>
+        <p class="text-zinc-400 text-sm mb-8">
+            An unexpected error has occurred on the server. Our engineering team
+            has been automatically notified and is investigating the issue.
+        </p>
+        <a href="/" class="inline-block px-8 py-3 bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase text-xs tracking-widest transition-colors">
+            Return to Dashboard
+        </a>
+        <div class="mt-12 text-xs text-zinc-600 font-mono">
+            Error Code: server_error · Status: 500 Internal Server Error
+        </div>
+    </div>
+    <div class="absolute bottom-8 left-0 right-0 text-center text-[10px] text-zinc-700 font-mono">
+        The incident has been logged. Incident ID: {{ request.request_id|default:"pending" }}
+    </div>
+</body>
+</html>

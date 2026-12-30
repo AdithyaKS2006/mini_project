@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-23T17:31:56.124714+00:00",
+  "total_cves": 11971,
+  "train_cves": 8379,
+  "test_cves": 3592,
+  "train_positives": 13,
+  "test_positives": 5,
+  "train_cutoff_date": "2024-01-08",
+  "test_date_range": "2024-01-08 to 2024-07-19",
+  "label_definition": "1 if added to CISA KEV between day 31 and day 365 after publication; days 0-30 excluded to prevent leakage.",
+  "simulated_assets_disclaimer": "Asset/computer details in sample_upload.csv are simulated because real company inventories are private.",
+  "epss_caveat": "Uses the current FIRST.org EPSS snapshot as a strong reference baseline; historical day-30 EPSS snapshots would make comparison strictly point-in-time.",
+  "results": [
+    {
+      "method": "CVSS Baseline",
+      "precision_at_50": 0.0,
+      "precision_at_100": 0.0,
+      "recall_at_100": 0.0,
+      "roc_auc": 0.7846,
+      "pr_auc": 0.0042
+    },
+    {
+      "method": "EPSS Baseline",
+      "precision_at_50": 0.08,
+      "precision_at_100": 0.04,
+      "recall_at_100": 0.8,
+      "roc_auc": 0.9926,
+      "pr_auc": 0.2574
+    },
+    {
+      "method": "LightGBM (Day-30 NVD features)",
+      "precision_at_50": 0.0,
+      "precision_at_100": 0.01,
+      "recall_at_100": 0.2,
+      "roc_auc": 0.574,
+      "pr_auc": 0.0025
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "desc_len",
+      "importance": 380
+    },
+    {
+      "feature": "cpe_count",
+      "importance": 148
+    },
+    {
+      "feature": "ref_count",
+      "importance": 143
+    },
+    {
+      "feature": "cvss_score",
+      "importance": 139
+    },
+    {
+      "feature": "exploitability_subscore",
+      "importance": 99
+    },
+    {
+      "feature": "impact_subscore",
+      "importance": 44
+    },
+    {
+      "feature": "has_patch_tag",
+      "importance": 39
+    },
+    {
+      "feature": "cwe_CWE-OTHER",
+      "importance": 34
+    },
+    {
+      "feature": "has_exploit_tag",
+      "importance": 32
+    },
+    {
+      "feature": "has_vendor_advisory",
+      "importance": 28
+    }
+  ]
+}

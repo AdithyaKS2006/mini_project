@@ -1,0 +1,62 @@
+# Environment & secrets
+.env
+.env.local
+.env.production
+.env.production.local
+*.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+views_backup.pyc
+
+# Django / local runtime
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+logs/
+*.log
+
+# Build outputs
+dist/
+build/
+build_old/
+.build_old/
+
+# Android / Gradle / SDK artifacts
+.gradle/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+android/android/gradle-*.zip
+android/android/plugins_broken/
+platform-tools/
+
+# Large ML caches, weights & downloadable raw datasets
+ml_models/saved_models/hf_cache/
+ml_models/saved_models/cyber_guru_llm/*.safetensors
+ml_models/saved_models/cyber_guru_llm/*.bin
+ml/data/raw/nvd_cves.json
+
+# Tooling / IDE / browser test artifacts
+.kilo/
+.qoder/
+test-browser/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

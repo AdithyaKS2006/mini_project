@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Cookie Policy — CyberSandbox{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1>Cookie Policy</h1>
+  <p><em>Last updated: 2026-08-01</em></p>
+
+  <h2>What Are Cookies</h2>
+  <p>Cookies are small text files stored on your device when you visit our website. We use cookies to enhance your browsing experience and for analytics.</p>
+
+  <h2>Cookies We Use</h2>
+  <table class="table">
+    <thead><tr><th>Category</th><th>Purpose</th><th>Duration</th><th>Required</th></tr></thead>
+    <tbody>
+      <tr><td>Authentication</td><td>Maintain your login session</td><td>Session / 15 min</td><td>Yes</td></tr>
+      <tr><td>CSRF</td><td>Prevent cross-site request forgery</td><td>Session</td><td>Yes</td></tr>
+      <tr><td>Preferences</td><td>Remember your settings</td><td>30 days</td><td>No</td></tr>
+      <tr><td>Analytics</td><td>Understand platform usage</td><td>90 days</td><td>No</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Managing Your Cookie Preferences</h2>
+  <p>You can manage cookies through your browser settings. Disabling cookies may affect your ability to use certain features of our platform.</p>
+  <p>Our cookie consent banner allows you to accept all, reject non-essential, or customize your preferences.</p>
+
+  <h2>Third-Party Cookies</h2>
+  <p>We may use third-party services (e.g., Google Analytics, Sentry) that set their own cookies. These services have their own cookie policies.</p>
+
+  <h2>Changes to This Policy</h2>
+  <p>We may update this cookie policy. Any changes will be posted on this page.</p>
+
+  <h2>Contact Us</h2>
+  <p>For cookie-related questions, contact us at <code>privacy@cybersandbox.io</code>.</p>
+</div>
+{% endblock %}

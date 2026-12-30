@@ -1,0 +1,61 @@
+{% extends "emails/base_email.html" %}
+
+{% block content %}
+<table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 32px;">
+    <tr>
+        <td width="64" valign="top">
+            <div style="width: 56px; height: 56px; background-color: #dc2626; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px;">⚠️</div>
+        </td>
+        <td valign="top" style="padding-left: 20px;">
+            <h2 style="margin: 0 0 8px 0; font-size: 22px; font-weight: 700; color: #f8fafc;">SLA {{ 'BREACHED' if breached else 'WARNING' }}: {{ notification.title }}</h2>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #d4d4d8;">
+                {{ notification.message }}
+            </p>
+
+            {% if not breached %}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-top: 20px; background-color: #0f172a; border-radius: 8px; overflow: hidden;">
+                <tr>
+                    <td style="padding: 12px 16px; font-size: 11px; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Time Remaining</td>
+                </tr>
+                <tr>
+                    <td style="padding: 16px;">
+                        <div style="height: 8px; background-color: #1e293b; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: {{ percent_remaining|default:20 }}%; background-color: #dc2626; border-radius: 4px;"></div>
+                        </div>
+                        <p style="margin: 8px 0 0 0; font-size: 14px; font-weight: 700; color: #fca5a5;">
+                            {{ percent_remaining|default:20 }}% of SLA budget remaining
+                        </p>
+                    </td>
+                </tr>
+            </table>
+            {% else %}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-top: 20px; background-color: #450a0a; border-radius: 8px;">
+                <tr>
+                    <td style="padding: 16px;">
+                        <p style="margin: 0; font-size: 14px; font-weight: 700; color: #fecaca;">
+                            The SLA deadline has been exceeded. Immediate action is required.
+                        </p>
+                    </td>
+                </tr>
+            </table>
+            {% endif %}
+
+            <p style="margin: 20px 0 0 0; font-size: 12px; color: #6b7280; line-height: 1.6;">
+                Please review and take immediate corrective action. All SLA breaches are
+                logged for post-incident review and compliance reporting.
+            </p>
+        </td>
+    </tr>
+</table>
+
+<table width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td style="padding-top: 8px;">
+            <a href="{{ platform_url }}/app/?page=incidents&id={{ notification.link_id }}"
+               style="display: inline-block; padding: 14px 32px; background-color: #dc2626; color: #064e3b; text-decoration: none; font-weight: 700; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 14px; letter-spacing: 0.5px;">
+                Open Incident →
+            </a>
+        </td>
+    </tr>
+</table>
+{% endblock %}
